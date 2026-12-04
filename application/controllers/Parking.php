@@ -18,6 +18,7 @@ class Parking extends MY_Controller {
     // D. Kendaraan Masuk
     public function entry()
     {
+        $this->require_role('petugas');
         $max_capacity = $this->Parking_model->get_max_capacity();
         $active_count = $this->Parking_model->count_active();
 

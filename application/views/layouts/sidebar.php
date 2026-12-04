@@ -1,4 +1,3 @@
-<?php $role = $this->session->userdata('role'); ?>
 <nav class="col-md-3 col-lg-2 d-md-block bg-white border-end min-vh-100 py-3">
     <ul class="nav flex-column gap-1">
         <li class="nav-item">
@@ -8,11 +7,13 @@
         </li>
 
         <li class="nav-item mt-2 px-3 text-muted small fw-bold">OPERASIONAL PARKIR</li>
-        <li class="nav-item">
-            <a class="nav-link text-dark" href="<?= base_url('parking/entry'); ?>">
-                <i class="bi bi-box-arrow-in-right me-2"></i>Kendaraan Masuk
-            </a>
-        </li>
+        <?php if ($this->session->userdata('role') === 'petugas'): ?>
+            <li class="nav-item">
+                <a class="nav-link text-dark" href="<?= base_url('parking/entry'); ?>">
+                    <i class="bi bi-box-arrow-in-right me-2"></i>Kendaraan Masuk
+                </a>
+            </li>
+        <?php endif; ?>
         <li class="nav-item">
             <a class="nav-link text-dark" href="<?= base_url('parking/active'); ?>">
                 <i class="bi bi-car-front me-2"></i>Kendaraan Parkir & Keluar
@@ -24,7 +25,7 @@
             </a>
         </li>
 
-        <?php if ($role === 'admin'): ?>
+        <?php if ($this->session->userdata('role') === 'admin'): ?>
             <li class="nav-item mt-2 px-3 text-muted small fw-bold">ADMINISTRATOR</li>
             <li class="nav-item">
                 <a class="nav-link text-dark" href="<?= base_url('vehicle_types'); ?>">
